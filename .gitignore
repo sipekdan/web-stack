@@ -1,0 +1,17 @@
+# Node
+client/node_modules/
+client/dist/
+
+# Go
+server/tmp/
+server/main
+
+# Environment
+.env
+*.env
+
+# OS / Editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
