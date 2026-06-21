@@ -1,0 +1,43 @@
+name: app-dev
+
+services:
+  database:
+    image: postgres:17-alpine
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: backend:dev
+    build:
+      context: ./server
+      target: dev
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./server:/app
+    depends_on:
+      - database
+
+  frontend:
+    image: frontend:dev
+    build:
+      context: ./client
+      target: dev
+    env_file:
+      - .env
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,36 @@
+name: app-prod
+
+services:
+  database:
+    image: postgres:17-alpine
+    env_file:
+      - .env
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+
+  backend:
+    image: backend:latest
+    restart: always
+    build:
+      context: ./server
+      target: prod
+    env_file:
+      - .env
+    depends_on:
+      - database
+
+  frontend:
+    image: frontend:latest
+    restart: always
+    build:
+      context: ./client
+      target: prod
+      additional_contexts:
+        root_dir: .
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata_prod:
